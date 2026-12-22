@@ -14,12 +14,10 @@ import android.net.Uri
 class MainActivity : Activity() {
 
     private lateinit var root: LinearLayout
-    private lateinit var status: TextView
     private lateinit var workspace: TextView
 
     private val bg = Color.rgb(18, 20, 25)
     private val panel = Color.rgb(30, 34, 42)
-    private val accent = Color.rgb(235, 125, 55)
     private val white = Color.WHITE
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -44,7 +42,7 @@ class MainActivity : Activity() {
             setTextColor(Color.LTGRAY)
         }
 
-        status = TextView(this).apply {
+        val status = TextView(this).apply {
             text = NativeBridge.coreStatus()
             textSize = 12f
             setTextColor(Color.rgb(180, 190, 205))
@@ -82,33 +80,26 @@ class MainActivity : Activity() {
         addButton("Modeling Tools") {
             showWorkspace(
                 "Modeling Tools",
-                "Modeling operations require the Blender Core integration."
+                "Modeling operations require Blender Core integration."
             )
         }
 
         addButton("Settings") {
             showWorkspace(
                 "Settings",
-                "KuLender Android settings"
+                "KuLender Android settings."
             )
         }
 
         val spacer = View(this)
         root.addView(
             spacer,
-            LinearLayout.LayoutParams(
-                1,
-                20
-            )
+            LinearLayout.LayoutParams(1, 20)
         )
 
         root.addView(
             workspace,
-            LinearLayout.LayoutParams(
-                -1,
-                0,
-                1f
-            )
+            LinearLayout.LayoutParams(-1, 0, 1f)
         )
 
         setContentView(root)
@@ -124,7 +115,19 @@ class MainActivity : Activity() {
             isAllCaps = false
             setTextColor(white)
             setBackgroundColor(panel)
-            setOnClickListener { action() }
+
+            isClickable = true
+            isFocusable = true
+
+            setOnClickListener {
+                Toast.makeText(
+                    this@MainActivity,
+                    "$label berhasil diklik",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                action()
+            }
         }
 
         val params = LinearLayout.LayoutParams(
@@ -154,7 +157,7 @@ class MainActivity : Activity() {
                 showWorkspace(
                     "Project: $name",
                     "Project session created.\n\n" +
-                    "Native .blend project creation is not implemented yet."
+                    "Native .blend creation is not implemented yet."
                 )
             }
             .setNegativeButton("Cancel", null)
@@ -170,7 +173,10 @@ class MainActivity : Activity() {
         try {
             startActivityForResult(intent, 100)
         } catch (_: Exception) {
-            showWorkspace("Open Project", "File picker unavailable.")
+            showWorkspace(
+                "Open Project",
+                "File picker unavailable."
+            )
         }
     }
 
