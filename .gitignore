@@ -1,0 +1,13 @@
+.gradle/
+.idea/
+local.properties
+**/build/
+**/.cxx/
+.externalNativeBuild/
+*.iml
+.DS_Store
+*.apk
+*.aab
+*.so
+blender/source/
+blender/build/
